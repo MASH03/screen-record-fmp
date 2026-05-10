@@ -1,17 +1,14 @@
 :root {
-    --bg-color: #050816; /* Deep dark navy */
-    --panel-bg: rgba(13, 17, 33, 0.6); /* Translucent dark navy */
-    --border-color: rgba(255, 255, 255, 0.08);
-    --glow-border: rgba(124, 58, 237, 0.3); /* Purple glow */
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --primary-color: #7c3aed; /* Vibrant Purple */
-    --primary-hover: #8b5cf6;
-    --accent-color: #ec4899; /* Pink */
-    --accent-glow: #0ea5e9; /* Sky blue */
-    --danger-color: #f43f5e;
-    --danger-hover: #e11d48;
-    --glass-blur: blur(24px); /* Heavier blur for better glass effect */
+    --bg-color: #050505;
+    --panel-bg: #0a0a0a;
+    --border-color: #333;
+    --text-primary: #ffffff;
+    --text-secondary: #00f0ff; /* Cyan for secondary text */
+    --primary-color: #fcee0a; /* Cyberpunk Yellow */
+    --primary-hover: #ffffff;
+    --accent-color: #00f0ff; /* Cyan */
+    --danger-color: #ff003c; /* Neon Red */
+    --danger-hover: #ffffff;
 }
 
 * {
@@ -21,60 +18,47 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Share Tech Mono', monospace;
     background-color: var(--bg-color);
     color: var(--text-primary);
     min-height: 100vh;
-    overflow-x: hidden; /* Prevent horizontal scroll from mesh/fireflies */
+    overflow-x: hidden;
+    text-transform: uppercase;
 }
 
-/* Mesh Background */
-.mesh-background {
+/* Cyberpunk Grid Background */
+.cyber-grid {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
     z-index: -2;
+    background-size: 40px 40px;
     background-image: 
-        radial-gradient(circle at 15% 50%, rgba(124, 58, 237, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.1) 0%, transparent 40%),
-        radial-gradient(circle at 50% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
-    filter: blur(60px);
-    animation: meshPulse 15s ease-in-out infinite alternate;
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+    animation: gridMove 20s linear infinite;
 }
 
-@keyframes meshPulse {
-    0% { transform: scale(1); opacity: 0.8; }
-    100% { transform: scale(1.1); opacity: 1; }
+@keyframes gridMove {
+    0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+    100% { transform: perspective(500px) rotateX(60deg) translateY(40px) translateZ(-200px); }
 }
 
-/* Fireflies Container */
-.fireflies-container {
+/* CRT Scanline Overlay */
+.crt-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: -1;
+    z-index: 9999;
     pointer-events: none;
-    overflow: hidden;
-}
-
-.firefly {
-    position: absolute;
-    border-radius: 50%;
-    background-color: #fff;
-    box-shadow: 0 0 8px 2px var(--accent-glow);
-    animation: float 10s infinite linear;
-    opacity: 0;
-}
-
-@keyframes float {
-    0% { transform: translateY(0) scale(0); opacity: 0; }
-    10% { opacity: 0.8; transform: scale(1); }
-    90% { opacity: 0.6; }
-    100% { transform: translateY(-100vh) scale(0); opacity: 0; }
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    opacity: 0.8;
 }
 
 .app-container {
@@ -143,24 +127,22 @@ body {
 
 .glass-panel {
     background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 1.5rem;
-    backdrop-filter: var(--glass-blur);
+    border: 2px solid var(--border-color);
     padding: 1.5rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
     position: relative;
     z-index: 1;
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
 }
 
 .glass-panel::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 0%, var(--glow-border), transparent 70%);
-    opacity: 0.4;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: inherit;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 4px;
+    background: var(--primary-color);
+    z-index: 2;
 }
 
 .preview-container {
@@ -262,57 +244,43 @@ video {
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    border-radius: 0.75rem;
     font-size: 0.95rem;
     font-weight: 600;
-    border: none;
+    border: 2px solid transparent;
     cursor: pointer;
-    transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
+    transition: all 0.1s ease;
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
     position: relative;
-    overflow: hidden;
+    background: transparent;
+    color: var(--text-primary);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
-    color: white;
-    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    background: var(--primary-color);
+    color: #000;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(252, 238, 10, 0.5);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.btn-primary::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transform: skewX(-20deg);
-}
-
-.btn-primary:hover::after {
-    animation: shimmer 1.5s infinite;
-}
-
-@keyframes shimmer {
-    100% { left: 200%; }
+    background: #000;
+    color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(252, 238, 10, 0.8);
 }
 
 .btn-danger {
     background: var(--danger-color);
-    color: white;
-    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    color: #000;
+    border-color: var(--danger-color);
+    box-shadow: 0 0 10px rgba(255, 0, 60, 0.5);
 }
 
 .btn-danger:hover {
-    background: var(--danger-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    background: #000;
+    color: var(--danger-color);
+    box-shadow: 0 0 20px rgba(255, 0, 60, 0.8);
 }
 
 .hidden {
@@ -346,17 +314,15 @@ video {
 
 .recording-card {
     background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 1rem;
+    border: 2px solid var(--border-color);
     overflow: hidden;
-    transition: all 0.3s ease;
-    backdrop-filter: var(--glass-blur);
+    transition: all 0.2s ease;
+    clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
 }
 
 .recording-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(252, 238, 10, 0.3);
 }
 
 .recording-video-wrapper {
@@ -397,20 +363,23 @@ video {
     flex: 1;
     padding: 0.5rem;
     font-size: 0.8rem;
-    border-radius: 0.5rem;
-    background: rgba(255, 255, 255, 0.05);
+    background: transparent;
     color: var(--text-primary);
     border: 1px solid var(--border-color);
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
 }
 
 .btn-small:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--primary-color);
+    color: #000;
+    border-color: var(--primary-color);
 }
 
 .btn-small.delete:hover {
-    background: rgba(239, 68, 68, 0.2);
-    color: var(--danger-color);
-    border-color: rgba(239, 68, 68, 0.3);
+    background: var(--danger-color);
+    color: #000;
+    border-color: var(--danger-color);
 }
 
 .empty-state {
@@ -447,10 +416,11 @@ video {
     max-width: 500px;
     background: var(--bg-color);
     padding: 2rem;
-    border-radius: 1.5rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 20px rgba(252, 238, 10, 0.4);
     transform: translateY(0);
     transition: transform 0.3s ease;
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
 }
 
 .modal-backdrop.hidden .modal-content {
